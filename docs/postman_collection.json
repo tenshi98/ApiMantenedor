@@ -1,0 +1,1278 @@
+{
+  "info": {
+    "name": "ClientBravum API",
+    "description": "Colección de la API ClientBravum. Configure la variable baseUrl.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "UserController",
+      "item": [
+        {
+          "name": "POST /api/v1/users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ana\",\n  \"firstName\": \"Pérez\",\n  \"lastName\": \"Gómez\",\n  \"email\": \"ana@ejemplo.com\",\n  \"password\": \"secreto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crear usuario"
+          }
+        },
+        {
+          "name": "GET /api/v1/users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            },
+            "description": "Listar usuarios con sus roles"
+          }
+        },
+        {
+          "name": "POST /api/v1/login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@ejemplo.com\",\n  \"password\": \"secreto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Iniciar sesión"
+          }
+        },
+        {
+          "name": "POST /api/v1/CreateRolxUser",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/CreateRolxUser",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "CreateRolxUser"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idUser\": 1,\n  \"name\": \"Ana\",\n  \"firstName\": \"Pérez\",\n  \"lastName\": \"Gómez\",\n  \"email\": \"ana@ejemplo.com\",\n  \"password\": \"secreto\",\n  \"roles\": [\n    1,\n    2\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crear usuario y asignar roles"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PermissionController",
+      "item": [
+        {
+          "name": "GET /api/v1/permissions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/permissions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "permissions"
+              ]
+            },
+            "description": "Listar permisos"
+          }
+        },
+        {
+          "name": "GET /api/v1/RolesPermission",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/RolesPermission",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "RolesPermission"
+              ]
+            },
+            "description": "Listar roles con sus permisos"
+          }
+        },
+        {
+          "name": "POST /api/v1/RolesPermission",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/RolesPermission",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "RolesPermission"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Administrador\",\n  \"permissions\": [\n    {\n      \"idPermission\": 1,\n      \"create\": true,\n      \"read\": true,\n      \"update\": true,\n      \"delete\": false\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crear rol con permisos"
+          }
+        },
+        {
+          "name": "POST /api/v1/UpdateRolesPermission",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/UpdateRolesPermission",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "UpdateRolesPermission"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idRol\": 1,\n  \"name\": \"Administrador\",\n  \"permissions\": [\n    {\n      \"idPermission\": 1,\n      \"create\": true,\n      \"read\": true,\n      \"update\": true,\n      \"delete\": true\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Actualizar rol y permisos"
+          }
+        },
+        {
+          "name": "GET /api/v1/DeleteRolesPermission/{idRol}/{idPermission}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/DeleteRolesPermission/1/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "DeleteRolesPermission",
+                "1",
+                "1"
+              ]
+            },
+            "description": "Quitar un permiso de un rol"
+          }
+        },
+        {
+          "name": "GET /api/v1/DeleteRolPermission/{idRol}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/DeleteRolPermission/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "DeleteRolPermission",
+                "1"
+              ]
+            },
+            "description": "Quitar todos los permisos de un rol"
+          }
+        },
+        {
+          "name": "GET /api/v1/DeleteRol/{idRol}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/DeleteRol/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "DeleteRol",
+                "1"
+              ]
+            },
+            "description": "Eliminar un rol"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TableOfTableController",
+      "item": [
+        {
+          "name": "GET /api/v1/TableOfTableId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/TableOfTableId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "TableOfTableId"
+              ]
+            },
+            "description": "Listar identificadores/nombres de tablas"
+          }
+        },
+        {
+          "name": "GET /api/v1/TableOfTable",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/TableOfTable",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "TableOfTable"
+              ]
+            },
+            "description": "Listar elementos de la tabla de tablas"
+          }
+        },
+        {
+          "name": "GET /api/v1/TableOfTable/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/TableOfTable/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "TableOfTable",
+                "1"
+              ]
+            },
+            "description": "Listar elementos por id de tabla"
+          }
+        },
+        {
+          "name": "GET /api/v1/DeleteTableOfTable/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/DeleteTableOfTable/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "DeleteTableOfTable",
+                "1"
+              ]
+            },
+            "description": "Eliminar elemento"
+          }
+        },
+        {
+          "name": "POST /api/v1/UpdateTableOfTable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/UpdateTableOfTable",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "UpdateTableOfTable"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"idTable\": 1,\n  \"idLenguage\": \"es\",\n  \"code\": \"C1\",\n  \"shortDescription\": \"Corta\",\n  \"longDescription\": \"Larga\",\n  \"value1\": 0,\n  \"value2\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Actualizar elemento"
+          }
+        },
+        {
+          "name": "POST /api/v1/TableOfTable",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/TableOfTable",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "TableOfTable"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idTable\": 1,\n  \"idLenguage\": \"es\",\n  \"code\": \"C1\",\n  \"shortDescription\": \"Corta\",\n  \"longDescription\": \"Larga\",\n  \"value1\": 0,\n  \"value2\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crear elemento"
+          }
+        },
+        {
+          "name": "GET /api/v1/count/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/count/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "count",
+                "1"
+              ]
+            },
+            "description": "Indica si la tabla tiene elementos (bool, sin envoltorio)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TypeCommercialOfferController",
+      "item": [
+        {
+          "name": "GET /api/v1/TypeCommercialOffer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/TypeCommercialOffer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "TypeCommercialOffer"
+              ]
+            },
+            "description": "Listar tipos de oferta comercial"
+          }
+        },
+        {
+          "name": "POST /api/v1/TypeCommercialOffer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/TypeCommercialOffer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "TypeCommercialOffer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tradeType\": 1,\n  \"idCountry\": 56,\n  \"idLanguage\": \"es\",\n  \"name\": \"Oferta\",\n  \"idTrade\": 1,\n  \"quarantine\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crear tipo de oferta comercial"
+          }
+        },
+        {
+          "name": "POST /api/v1/UpdateTypeCommercialOffer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/UpdateTypeCommercialOffer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "UpdateTypeCommercialOffer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"tradeType\": 1,\n  \"idCountry\": 56,\n  \"idLanguage\": \"es\",\n  \"name\": \"Oferta\",\n  \"idTrade\": 1,\n  \"quarantine\": 0\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Actualizar tipo de oferta comercial"
+          }
+        },
+        {
+          "name": "GET /api/v1/DeleteTypeCommercialOffer/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/DeleteTypeCommercialOffer/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "DeleteTypeCommercialOffer",
+                "1"
+              ]
+            },
+            "description": "Eliminar tipo de oferta comercial"
+          }
+        },
+        {
+          "name": "GET /api/v1/GetListTradeType",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/GetListTradeType",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "GetListTradeType"
+              ]
+            },
+            "description": "Listar tipos de comercio"
+          }
+        },
+        {
+          "name": "GET /api/v1/GetTypeCommercialOfferQuarentine",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/GetTypeCommercialOfferQuarentine",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "GetTypeCommercialOfferQuarentine"
+              ]
+            },
+            "description": "Listar ofertas en cuarentena"
+          }
+        },
+        {
+          "name": "POST /api/v1/UpdateTypeCommercialOfferQuarentine/{quarentine}",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/UpdateTypeCommercialOfferQuarentine/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "UpdateTypeCommercialOfferQuarentine",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"id\": 1,\n    \"tradeType\": 1,\n    \"idCountry\": 56,\n    \"idLanguage\": \"es\",\n    \"name\": \"Oferta\",\n    \"idTrade\": 1,\n    \"quarantine\": 0\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Actualizar cuarentena de ofertas (lista en el cuerpo)"
+          }
+        },
+        {
+          "name": "POST /api/v1/CreateTypeCommerciaQuarentine",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/CreateTypeCommerciaQuarentine",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "CreateTypeCommerciaQuarentine"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"id\": 1,\n    \"tradeType\": 1,\n    \"idCountry\": 56,\n    \"idLanguage\": \"es\",\n    \"name\": \"Oferta\",\n    \"idTrade\": 1,\n    \"quarantine\": 0\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crear ofertas en cuarentena (lista en el cuerpo)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TypeFunctionalQualityController",
+      "item": [
+        {
+          "name": "GET /api/v1/TypeFunctionalQuality",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/TypeFunctionalQuality",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "TypeFunctionalQuality"
+              ]
+            },
+            "description": "Listar cualidades funcionales"
+          }
+        },
+        {
+          "name": "POST /api/v1/TypeFunctionalQuality",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/TypeFunctionalQuality",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "TypeFunctionalQuality"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idTypeTrade\": 1,\n  \"idLanguage\": \"es\",\n  \"name\": \"Vegano\",\n  \"searchable\": 1,\n  \"allergen\": false,\n  \"logo\": \"logo.png\",\n  \"idUnitMeasurement\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crear cualidad funcional"
+          }
+        },
+        {
+          "name": "POST /api/v1/UpdateTypeFunctionalQuality",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/UpdateTypeFunctionalQuality",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "UpdateTypeFunctionalQuality"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"idTypeTrade\": 1,\n  \"idLanguage\": \"es\",\n  \"name\": \"Vegano\",\n  \"searchable\": 1,\n  \"allergen\": false,\n  \"logo\": \"logo.png\",\n  \"idUnitMeasurement\": 1,\n  \"tradeName\": \"\",\n  \"unitMeasurementName\": \"\",\n  \"check\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Actualizar cualidad funcional"
+          }
+        },
+        {
+          "name": "GET /api/v1/DeleteTypeFunctionalQuality/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/DeleteTypeFunctionalQuality/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "DeleteTypeFunctionalQuality",
+                "1"
+              ]
+            },
+            "description": "Eliminar cualidad funcional"
+          }
+        },
+        {
+          "name": "GET /api/v1/TypeFunctionalQualityQuarentine",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/TypeFunctionalQualityQuarentine",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "TypeFunctionalQualityQuarentine"
+              ]
+            },
+            "description": "Listar cualidades en cuarentena"
+          }
+        },
+        {
+          "name": "POST /api/v1/UpdateTypeFunctionalQualityQuarentine/{quarentine}",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/UpdateTypeFunctionalQualityQuarentine/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "UpdateTypeFunctionalQualityQuarentine",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"id\": 1,\n    \"idTypeTrade\": 1,\n    \"idLanguage\": \"es\",\n    \"name\": \"Vegano\",\n    \"searchable\": 1,\n    \"allergen\": false,\n    \"logo\": \"logo.png\",\n    \"idUnitMeasurement\": 1,\n    \"tradeName\": \"\",\n    \"unitMeasurementName\": \"\",\n    \"check\": true\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Actualizar cuarentena de cualidades (lista en el cuerpo)"
+          }
+        },
+        {
+          "name": "POST /api/v1/CreateFunctionalQualityQuarentine",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/CreateFunctionalQualityQuarentine",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "CreateFunctionalQualityQuarentine"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"id\": 1,\n    \"idTypeTrade\": 1,\n    \"idLanguage\": \"es\",\n    \"name\": \"Vegano\",\n    \"searchable\": 1,\n    \"allergen\": false,\n    \"logo\": \"logo.png\",\n    \"idUnitMeasurement\": 1,\n    \"tradeName\": \"\",\n    \"unitMeasurementName\": \"\",\n    \"check\": true\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crear cualidades en cuarentena (lista en el cuerpo)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "UnityMesurementController",
+      "item": [
+        {
+          "name": "GET /api/v1/UnitOfMeasurement",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/UnitOfMeasurement",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "UnitOfMeasurement"
+              ]
+            },
+            "description": "Listar unidades de medida"
+          }
+        },
+        {
+          "name": "POST /api/v1/UnitOfMeasurement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/UnitOfMeasurement",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "UnitOfMeasurement"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idTypeUnityOfMeasure\": 1,\n  \"unitOfMeasurement\": \"Kilogramo\",\n  \"initials\": \"kg\",\n  \"metricAnglasajon\": \"1\",\n  \"conversionCoefficient\": 1.0,\n  \"add\": 0,\n  \"max\": 0,\n  \"min\": 0,\n  \"hasMaxMin\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crear unidad de medida"
+          }
+        },
+        {
+          "name": "POST /api/v1/UpdateUnitOfMeasurement",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/UpdateUnitOfMeasurement",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "UpdateUnitOfMeasurement"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idUnity\": 1,\n  \"code\": \"KG\",\n  \"tableName\": \"Masa\",\n  \"idTypeUnityOfMeasure\": 1,\n  \"unitOfMeasurement\": \"Kilogramo\",\n  \"initials\": \"kg\",\n  \"metricAnglasajon\": \"1\",\n  \"conversionCoefficient\": 1.0,\n  \"add\": 0,\n  \"max\": 0,\n  \"min\": 0,\n  \"hasMaxMin\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Actualizar unidad de medida"
+          }
+        },
+        {
+          "name": "GET /api/v1/DeleteUnitOfMeasurement/{idUnity}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/DeleteUnitOfMeasurement/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "DeleteUnitOfMeasurement",
+                "1"
+              ]
+            },
+            "description": "Eliminar unidad de medida"
+          }
+        }
+      ]
+    },
+    {
+      "name": "BranchesController",
+      "item": [
+        {
+          "name": "GET /branches",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/branches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "branches"
+              ]
+            },
+            "description": "Listar sucursales con horarios"
+          }
+        },
+        {
+          "name": "POST /branches",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/branches",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "branches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idBranch\": 1,\n  \"idCommerce\": 1,\n  \"nameBranch\": \"Sucursal Centro\",\n  \"capacity\": 50,\n  \"tables\": 10,\n  \"tipRepartition\": 0,\n  \"stateInPlatform\": 1,\n  \"delivery\": 1,\n  \"takeAway\": 1,\n  \"ownParking\": 0,\n  \"terrace\": 1,\n  \"petFriendly\": 1,\n  \"specialDiets\": 0,\n  \"paymentMethodts\": 1,\n  \"image\": \"a.png\",\n  \"imagexBranch\": \"b.png\",\n  \"trace\": 0,\n  \"hours\": [\n    {\n      \"index\": 0,\n      \"timeStart\": \"09:00\",\n      \"timeEnd\": \"18:00\",\n      \"days\": [\n        {\n          \"day\": \"L\",\n          \"value\": true\n        },\n        {\n          \"day\": \"M\",\n          \"value\": true\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crear/actualizar sucursal"
+          }
+        },
+        {
+          "name": "GET /deleteBranch/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/deleteBranch/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deleteBranch",
+                "1"
+              ]
+            },
+            "description": "Eliminar sucursal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ProductController",
+      "item": [
+        {
+          "name": "GET /products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ]
+            },
+            "description": "Listar productos"
+          }
+        },
+        {
+          "name": "POST /products",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idProduct\": 1,\n  \"nameProduct\": \"Producto\",\n  \"fancyName\": \"Nombre fantasía\",\n  \"image\": \"foto.png\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Actualizar producto"
+          }
+        }
+      ]
+    },
+    {
+      "name": "QuarantineController",
+      "item": [
+        {
+          "name": "GET /quarantine",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/quarantine",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "quarantine"
+              ]
+            },
+            "description": "Listar elementos en cuarentena"
+          }
+        },
+        {
+          "name": "POST /quarantine",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/quarantine",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "quarantine"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"idTable\": 1,\n    \"idElement\": 10,\n    \"status\": 1\n  }\n]",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Editar estado de elementos en cuarentena (lista)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "TypeOfSectionsController",
+      "item": [
+        {
+          "name": "POST /sections",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sections"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idLanguage\": \"es\",\n  \"tradeType\": 1,\n  \"ubication\": \"1\",\n  \"name\": \"Entradas\",\n  \"quarantine\": \"0\",\n  \"iconOn\": \"on.png\",\n  \"iconOff\": \"off.png\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Crear tipo de sección"
+          }
+        },
+        {
+          "name": "GET /sections",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sections"
+              ]
+            },
+            "description": "Listar tipos de sección"
+          }
+        },
+        {
+          "name": "GET /deleteSections/{id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/deleteSections/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "deleteSections",
+                "1"
+              ]
+            },
+            "description": "Eliminar tipo de sección"
+          }
+        },
+        {
+          "name": "POST /updateSections",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/updateSections",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "updateSections"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSection\": 1,\n  \"idLanguage\": \"es\",\n  \"tradeType\": 1,\n  \"ubication\": \"1\",\n  \"name\": \"Entradas\",\n  \"quarantine\": \"0\",\n  \"iconOn\": \"on.png\",\n  \"iconOff\": \"off.png\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Actualizar tipo de sección"
+          }
+        }
+      ]
+    }
+  ]
+}

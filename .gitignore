@@ -1,0 +1,47 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vsix
+
+# Compilación
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.pdb
+*.dll
+*.exe
+*.cache
+*.log
+
+# NuGet
+packages/
+*.nupkg
+!**/packages.config
+
+# Publicación y pruebas
+PublishProfiles/
+*.pubxml
+*.pubxml.user
+TestResults/
+*.publish.xml
+
+# Secretos y configuración local (usar Web.config.example como plantilla)
+ClientBravum/Web.config
+ClienteBravum/Web.config
+**/appsettings.local.json
+*.secrets.json
+.env
+
+# Node
+node_modules/
+dist/
+
+# Sistema
+Thumbs.db
+.DS_Store

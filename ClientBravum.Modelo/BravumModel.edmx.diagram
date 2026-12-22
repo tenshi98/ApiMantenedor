@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="caa27401f4614cdfa016b59378d3d1e7" Name="Diagram1" ZoomLevel="80" >
+        <EntityTypeShape EntityType="BravumModel.AtributosComercio" Width="1.5" PointX="0.75" PointY="1" />
+        <EntityTypeShape EntityType="BravumModel.Horarios_Sucursal" Width="1.5" PointX="3" PointY="1.5" />
+        <AssociationConnector Association="BravumModel.FK__Horarios___IdSuc__498EEC8D" />
+        <AssociationConnector Association="BravumModel.FK__Horarios___IdSuc__7814D14C" />
+        <EntityTypeShape EntityType="BravumModel.TabladeTablas" Width="1.5" PointX="5.375" PointY="0.75" />
+        <EntityTypeShape EntityType="BravumModel.Roles_Permisos" Width="1.5" PointX="5.375" PointY="4.75" />
+        <EntityTypeShape EntityType="BravumModel.Permisos" Width="1.5" PointX="3.125" PointY="6.125" />
+        <AssociationConnector Association="BravumModel.FK_Roles_Permisos_Permisos" />
+        <EntityTypeShape EntityType="BravumModel.Roles" Width="1.5" PointX="7.375" PointY="0.875" />
+        <AssociationConnector Association="BravumModel.FK_Roles_Permisos_Roles" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

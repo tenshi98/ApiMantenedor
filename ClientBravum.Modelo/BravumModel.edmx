@@ -1,0 +1,1361 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BravumModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AtributosComercio">
+          <Key>
+            <PropertyRef Name="IdRegistro" />
+          </Key>
+          <Property Name="IdRegistro" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdComercio" Type="int" Nullable="false" />
+          <Property Name="NombreSucursal" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Aforo" Type="int" Nullable="false" />
+          <Property Name="NumerodeMesas" Type="int" Nullable="false" />
+          <Property Name="ReparticionPropina" Type="int" Nullable="false" />
+          <Property Name="EstadoenlaPlataforma" Type="int" Nullable="false" />
+          <Property Name="Delivery" Type="int" Nullable="false" />
+          <Property Name="TakeAway" Type="int" Nullable="false" />
+          <Property Name="EstacionamientoPropio" Type="int" Nullable="false" />
+          <Property Name="Terraza" Type="int" Nullable="false" />
+          <Property Name="PetFriendly" Type="int" Nullable="false" />
+          <Property Name="DietasEspeciales" Type="int" Nullable="false" />
+          <Property Name="MediosdePago" Type="int" Nullable="false" />
+          <Property Name="Imagen" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="ImagenxSucursal" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Estatus" Type="bit" />
+          <Property Name="Direccion" Type="varchar" MaxLength="200" />
+          <Property Name="DepartamentoOficina" Type="varchar" MaxLength="200" />
+        </EntityType>
+        <EntityType Name="Horarios_Sucursal">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdSucursal" Type="int" />
+          <Property Name="HoraInicio" Type="varchar" MaxLength="10" />
+          <Property Name="HoraFin" Type="varchar" MaxLength="10" />
+          <Property Name="Lunes" Type="bit" />
+          <Property Name="Martes" Type="bit" />
+          <Property Name="Miercoles" Type="bit" />
+          <Property Name="Jueves" Type="bit" />
+          <Property Name="Viernes" Type="bit" />
+          <Property Name="Sabado" Type="bit" />
+          <Property Name="Domingo" Type="bit" />
+          <Property Name="Estatus" Type="bit" />
+        </EntityType>
+        <EntityType Name="Permisos">
+          <Key>
+            <PropertyRef Name="IdPermiso" />
+          </Key>
+          <Property Name="IdPermiso" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="200" />
+          <Property Name="Descripcion" Type="varchar(max)" />
+          <Property Name="Estatus" Type="bit" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="100" />
+          <Property Name="Estatus" Type="bit" />
+        </EntityType>
+        <EntityType Name="Roles_Permisos">
+          <Key>
+            <PropertyRef Name="IdRolPermiso" />
+          </Key>
+          <Property Name="IdRolPermiso" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdRol" Type="int" />
+          <Property Name="IdPermiso" Type="int" />
+          <Property Name="Create" Type="bit" />
+          <Property Name="Read" Type="bit" />
+          <Property Name="Update" Type="bit" />
+          <Property Name="Delete" Type="bit" />
+          <Property Name="Estatus" Type="bit" />
+        </EntityType>
+        <EntityType Name="TabladeTablas">
+          <Key>
+            <PropertyRef Name="IdRegistro" />
+          </Key>
+          <Property Name="IdRegistro" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="IdTabla" Type="int" Nullable="false" />
+          <Property Name="IdIdioma" Type="varchar" MaxLength="20" />
+          <Property Name="Codigo" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="DescripcionCorta" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="DescripcionLarga" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Valor1" Type="int" Nullable="false" />
+          <Property Name="Valor2" Type="int" Nullable="false" />
+          <Property Name="Estatus" Type="bit" />
+        </EntityType>
+        <Association Name="FK__Horarios___IdSuc__498EEC8D">
+          <End Role="AtributosComercio" Type="Self.AtributosComercio" Multiplicity="0..1" />
+          <End Role="Horarios_Sucursal" Type="Self.Horarios_Sucursal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AtributosComercio">
+              <PropertyRef Name="IdRegistro" />
+            </Principal>
+            <Dependent Role="Horarios_Sucursal">
+              <PropertyRef Name="IdSucursal" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Horarios___IdSuc__7814D14C">
+          <End Role="AtributosComercio" Type="Self.AtributosComercio" Multiplicity="0..1" />
+          <End Role="Horarios_Sucursal" Type="Self.Horarios_Sucursal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AtributosComercio">
+              <PropertyRef Name="IdRegistro" />
+            </Principal>
+            <Dependent Role="Horarios_Sucursal">
+              <PropertyRef Name="IdSucursal" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Roles_Permisos_Permisos">
+          <End Role="Permisos" Type="Self.Permisos" Multiplicity="0..1" />
+          <End Role="Roles_Permisos" Type="Self.Roles_Permisos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Permisos">
+              <PropertyRef Name="IdPermiso" />
+            </Principal>
+            <Dependent Role="Roles_Permisos">
+              <PropertyRef Name="IdPermiso" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Roles_Permisos_Roles">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="0..1" />
+          <End Role="Roles_Permisos" Type="Self.Roles_Permisos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Roles_Permisos">
+              <PropertyRef Name="IdRol" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="SPACTUALIZA_TABLA_TABLA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="Id" Type="int" Mode="In" />
+          <Parameter Name="IdTabla" Type="int" Mode="In" />
+          <Parameter Name="IdIdioma" Type="varchar" Mode="In" />
+          <Parameter Name="Codigo" Type="varchar" Mode="In" />
+          <Parameter Name="DescripcionCorta" Type="varchar" Mode="In" />
+          <Parameter Name="DescripcionLarga" Type="varchar" Mode="In" />
+          <Parameter Name="Valor1" Type="int" Mode="In" />
+          <Parameter Name="Valor2" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPAGREGA_T_UNIDAD_DE_MEDIDA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="IdTipoUnidad" Type="int" Mode="In" />
+          <Parameter Name="UnidaddeMedida" Type="varchar" Mode="In" />
+          <Parameter Name="Metrico_Anglosajon" Type="int" Mode="In" />
+          <Parameter Name="CoeficientedeConversion" Type="decimal" Mode="In" />
+          <Parameter Name="Descripcion" Type="varchar(max)" Mode="In" />
+          <Parameter Name="Adicion" Type="decimal" Mode="In" />
+        </Function>
+        <Function Name="SPAGREGA_UNIDAD_DE_MEDIDA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="IdTipoUnidad" Type="int" Mode="In" />
+          <Parameter Name="UnidaddeMedida" Type="varchar" Mode="In" />
+          <Parameter Name="Metrico_Anglosajon" Type="int" Mode="In" />
+          <Parameter Name="CoeficientedeConversion" Type="varchar" Mode="In" />
+          <Parameter Name="Descripcion" Type="varchar(max)" Mode="In" />
+          <Parameter Name="Adicion" Type="decimal" Mode="In" />
+        </Function>
+        <Function Name="SPCONSULTA_USUARIO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="Usuario" Type="varchar(max)" Mode="In" />
+          <Parameter Name="Contrasena" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="SPCREA_PERMISO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+          <Parameter Name="Descripcion" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="SPCREA_ROL_PERMISO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="SPCREA_ROLPERMISO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="IdRol" Type="int" Mode="In" />
+          <Parameter Name="IdPermiso" Type="int" Mode="In" />
+          <Parameter Name="Create" Type="bit" Mode="In" />
+          <Parameter Name="Read" Type="bit" Mode="In" />
+          <Parameter Name="Update" Type="bit" Mode="In" />
+          <Parameter Name="Delete" Type="bit" Mode="In" />
+        </Function>
+        <Function Name="SPCREA_TABLA_TABLA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="IdTabla" Type="int" Mode="In" />
+          <Parameter Name="IdIdioma" Type="varchar" Mode="In" />
+          <Parameter Name="Codigo" Type="varchar" Mode="In" />
+          <Parameter Name="DescripcionCorta" Type="varchar" Mode="In" />
+          <Parameter Name="DescripcionLarga" Type="varchar" Mode="In" />
+          <Parameter Name="Valor1" Type="int" Mode="In" />
+          <Parameter Name="Valor2" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPCREA_TIPO_OFERTA_COMERCIAL" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="TipoComercio" Type="int" Mode="In" />
+          <Parameter Name="IdPais" Type="int" Mode="In" />
+          <Parameter Name="IdIdioma" Type="varchar" Mode="In" />
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+          <Parameter Name="IdComercio" Type="int" Mode="In" />
+          <Parameter Name="Cuarentena" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPCREA_USUARIO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+          <Parameter Name="Apaterno" Type="varchar" Mode="In" />
+          <Parameter Name="Amaterno" Type="varchar" Mode="In" />
+          <Parameter Name="Correo" Type="varchar" Mode="In" />
+          <Parameter Name="Contrasena" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="spedita_cuarentena" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="IdRegistro" Type="int" Mode="In" />
+          <Parameter Name="Cuarentena" Type="int" Mode="In" />
+        </Function>
+        <Function Name="spedita_cuarentena_categoria" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="idRegistro" Type="int" Mode="In" />
+          <Parameter Name="Cuarentena" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPEDITA_PRODUCTOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="Id" Type="int" Mode="In" />
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+          <Parameter Name="Descripcion" Type="varchar" Mode="In" />
+          <Parameter Name="NombreFantasia" Type="varchar" Mode="In" />
+          <Parameter Name="Imagen" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="SPEDITA_ROL" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="Id" Type="int" Mode="In" />
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="SPEDITA_TOFERTA_COMERCIAL" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="IdOferta" Type="int" Mode="In" />
+          <Parameter Name="TipoComercio" Type="int" Mode="In" />
+          <Parameter Name="IdIdioma" Type="varchar" Mode="In" />
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+          <Parameter Name="IdComercio" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPEDITA_TUNIDAD_MEDIDA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="IdUnidad" Type="int" Mode="In" />
+          <Parameter Name="UnidaddeMedida" Type="varchar" Mode="In" />
+          <Parameter Name="Metrico_Anglosajon" Type="int" Mode="In" />
+          <Parameter Name="CoeficientedeConversion" Type="varchar" Mode="In" />
+          <Parameter Name="Descripcion" Type="varchar(max)" Mode="In" />
+          <Parameter Name="Adicion" Type="decimal" Mode="In" />
+        </Function>
+        <Function Name="SPELIMINA_ROL_PERMISO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="IdRol" Type="int" Mode="In" />
+          <Parameter Name="IdPermiso" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPELIMINA_TIPO_DE_OFERTA_COMERCIAL" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="IdOferta" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPELIMINA_UNIDAD_DE_MEDIDA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="IdUnidad" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPELIMINAPERMISOS_POR_ROL" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="IdRol" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPELIMINAR_ELEMENTO_TABLA_DE_TABLA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="Id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="splista_cuarentena_cualidades_funcionales" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client" />
+        <Function Name="splista_cuarentena_tipo_categoria" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client" />
+        <Function Name="SPLISTA_PERMISOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client" />
+        <Function Name="SPLISTA_PRODUCTOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client" />
+        <Function Name="SPLISTA_ROLES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client" />
+        <Function Name="SPLISTA_ROLES_X_USUARIO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client" />
+        <Function Name="SPLISTA_TABLA_TABLA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client" />
+        <Function Name="SPLISTA_TABLA_TABLA_POR_ID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client">
+          <Parameter Name="IdTabla" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPLISTA_TIPO_CUALIDADES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client" />
+        <Function Name="SPLISTA_TIPO_OFERTA_COMERCIALES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client" />
+        <Function Name="SPLISTA_UNIDADES_MEDIA_TABLA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client" />
+        <Function Name="SPLISTA_USUARIOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="client" />
+        <Function Name="SP_DELETE_ROL" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPCREA_ROL_USUARIO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdUsuario" Type="int" Mode="In" />
+          <Parameter Name="IdRol" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPCREA_TIPO_CUALIDAD" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdTipoComercio" Type="int" Mode="In" />
+          <Parameter Name="IdIdioma" Type="varchar" Mode="In" />
+          <Parameter Name="Nombre" Type="varchar(max)" Mode="In" />
+          <Parameter Name="Buscable" Type="int" Mode="In" />
+          <Parameter Name="Alergeno" Type="int" Mode="In" />
+          <Parameter Name="Logo" Type="varchar(max)" Mode="In" />
+          <Parameter Name="IdUnidad" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPCREA_TIPO_SECCIONES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdIdioma" Type="varchar" Mode="In" />
+          <Parameter Name="TipoComercion" Type="int" Mode="In" />
+          <Parameter Name="Ubicacion" Type="int" Mode="In" />
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+          <Parameter Name="Cuarentena" Type="varchar" Mode="In" />
+          <Parameter Name="IconOn" Type="varchar(max)" Mode="In" />
+          <Parameter Name="IconOff" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="SPEDITA_TIPO_CUALIDAD" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdTipoFuncionalidad" Type="int" Mode="In" />
+          <Parameter Name="IdTipoComercio" Type="int" Mode="In" />
+          <Parameter Name="IdIdioma" Type="varchar" Mode="In" />
+          <Parameter Name="Nombre" Type="varchar(max)" Mode="In" />
+          <Parameter Name="Buscable" Type="int" Mode="In" />
+          <Parameter Name="Alergeno" Type="int" Mode="In" />
+          <Parameter Name="Logo" Type="varchar(max)" Mode="In" />
+          <Parameter Name="IdUnidad" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPEDITA_TIPO_SECCIONES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdSeccion" Type="int" Mode="In" />
+          <Parameter Name="IdIdioma" Type="varchar" Mode="In" />
+          <Parameter Name="TipoComercion" Type="int" Mode="In" />
+          <Parameter Name="Ubicacion" Type="int" Mode="In" />
+          <Parameter Name="Nombre" Type="varchar" Mode="In" />
+          <Parameter Name="Cuarentena" Type="varchar" Mode="In" />
+          <Parameter Name="IconOn" Type="varchar(max)" Mode="In" />
+          <Parameter Name="IconOff" Type="varchar(max)" Mode="In" />
+        </Function>
+        <Function Name="SPELIMINA_HORARIOS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdSucursal" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPELIMINA_SUCURSAL" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdSucursal" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPELIMINA_TIPO_CUALIDAD" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdTipoCualidad" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPELIMINA_TIPO_SECCIONES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="IdSeccion" Type="int" Mode="In" />
+        </Function>
+        <Function Name="SPLISTA_ID_TABLA_DE_TABLA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SPLISTA_TIPO_COMERCIO" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SPLISTA_TIPO_ID_TABLA_DE_TABLA" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="SPLISTA_TIPO_SECCIONES" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="BravumModelStoreContainer">
+          <EntitySet Name="AtributosComercio" EntityType="Self.AtributosComercio" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Horarios_Sucursal" EntityType="Self.Horarios_Sucursal" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Permisos" EntityType="Self.Permisos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roles_Permisos" EntityType="Self.Roles_Permisos" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TabladeTablas" EntityType="Self.TabladeTablas" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Horarios___IdSuc__498EEC8D" Association="Self.FK__Horarios___IdSuc__498EEC8D">
+            <End Role="AtributosComercio" EntitySet="AtributosComercio" />
+            <End Role="Horarios_Sucursal" EntitySet="Horarios_Sucursal" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Horarios___IdSuc__7814D14C" Association="Self.FK__Horarios___IdSuc__7814D14C">
+            <End Role="AtributosComercio" EntitySet="AtributosComercio" />
+            <End Role="Horarios_Sucursal" EntitySet="Horarios_Sucursal" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Roles_Permisos_Permisos" Association="Self.FK_Roles_Permisos_Permisos">
+            <End Role="Permisos" EntitySet="Permisos" />
+            <End Role="Roles_Permisos" EntitySet="Roles_Permisos" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Roles_Permisos_Roles" Association="Self.FK_Roles_Permisos_Roles">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Roles_Permisos" EntitySet="Roles_Permisos" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BravumModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="BravumEntities" annotation:LazyLoadingEnabled="true" >
+          <FunctionImport Name="SPACTUALIZA_TABLA_DE_TABLA">
+            <Parameter Name="Id" Mode="In" Type="Int32" />
+            <Parameter Name="IdTabla" Mode="In" Type="Int32" />
+            <Parameter Name="IdIdioma" Mode="In" Type="String" />
+            <Parameter Name="Codigo" Mode="In" Type="String" />
+            <Parameter Name="DescripcionCorta" Mode="In" Type="String" />
+            <Parameter Name="DescripcionLarga" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SPCONSULTA_USUARIO" ReturnType="Collection(BravumModel.SPCONSULTA_USUARIO_Result)">
+            <Parameter Name="Usuario" Mode="In" Type="String" />
+            <Parameter Name="Contrasena" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SPCREA_PERMISO">
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Descripcion" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SPCREA_ROL_PERMISO" ReturnType="Collection(Decimal)">
+          <Parameter Name="Nombre" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SPCREA_ROLPERMISO">
+            <Parameter Name="IdRol" Mode="In" Type="Int32" />
+            <Parameter Name="IdPermiso" Mode="In" Type="Int32" />
+            <Parameter Name="Create" Mode="In" Type="Boolean" />
+            <Parameter Name="Read" Mode="In" Type="Boolean" />
+            <Parameter Name="Update" Mode="In" Type="Boolean" />
+            <Parameter Name="Delete" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="SPCREA_TABLA_DE_TABLA">
+            <Parameter Name="IdTabla" Mode="In" Type="Int32" />
+            <Parameter Name="IdIdioma" Mode="In" Type="String" />
+            <Parameter Name="Codigo" Mode="In" Type="String" />
+            <Parameter Name="DescripcionCorta" Mode="In" Type="String" />
+            <Parameter Name="DescripcionLarga" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SPCREA_TIPO_OFERTA_COMERCIAL">
+            <Parameter Name="TipoComercio" Mode="In" Type="Int32" />
+            <Parameter Name="IdPais" Mode="In" Type="Int32" />
+            <Parameter Name="IdIdioma" Mode="In" Type="String" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="IdComercio" Mode="In" Type="Int32" />
+            <Parameter Name="Cuarentena" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPCREA_UNIDAD_DE_MEDIDA">
+            <Parameter Name="IdTipoUnidad" Mode="In" Type="Int32" />
+            <Parameter Name="UnidaddeMedida" Mode="In" Type="String" />
+            <Parameter Name="Patron" Mode="In" Type="Int32" />
+            <Parameter Name="Sigla" Mode="In" Type="String" />
+            <Parameter Name="Metrico_Anglosajon" Mode="In" Type="String" />
+            <Parameter Name="CoeficientedeConversion" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SPCREA_USUARIO">
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Apaterno" Mode="In" Type="String" />
+            <Parameter Name="Amaterno" Mode="In" Type="String" />
+            <Parameter Name="Correo" Mode="In" Type="String" />
+            <Parameter Name="Contrasena" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="spedita_cuarentena">
+            <Parameter Name="IdRegistro" Mode="In" Type="Int32" />
+            <Parameter Name="Cuarentena" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="spedita_cuarentena_categoria">
+            <Parameter Name="idRegistro" Mode="In" Type="Int32" />
+            <Parameter Name="Cuarentena" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPEDITA_PRODUCTOS">
+            <Parameter Name="Id" Mode="In" Type="Int32" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Descripcion" Mode="In" Type="String" />
+            <Parameter Name="NombreFantasia" Mode="In" Type="String" />
+            <Parameter Name="Imagen" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SPEDITA_ROL">
+            <Parameter Name="Id" Mode="In" Type="Int32" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SPEDITA_TIPO_OFERTA_COMERCIAL">
+            <Parameter Name="IdOferta" Mode="In" Type="Int32" />
+            <Parameter Name="TipoComercio" Mode="In" Type="Int32" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SPEDITA_UNIDAD_DE_MEDIDA">
+            <Parameter Name="IdUnidad" Mode="In" Type="Int32" />
+            <Parameter Name="IdTipoUnidad" Mode="In" Type="Int32" />
+            <Parameter Name="UnidaddeMedida" Mode="In" Type="String" />
+            <Parameter Name="Patron" Mode="In" Type="Int32" />
+            <Parameter Name="Sigla" Mode="In" Type="String" />
+            <Parameter Name="Metrico_Anglosajon" Mode="In" Type="String" />
+            <Parameter Name="CoeficientedeConversion" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SPELIMINA_ROL_PERMISO">
+            <Parameter Name="IdRol" Mode="In" Type="Int32" />
+            <Parameter Name="IdPermiso" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPELIMINA_TIPO_DE_OFERTA_COMERCIAL">
+          <Parameter Name="IdOferta" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPELIMINA_UNIDAD_DE_MEDIDA">
+          <Parameter Name="IdUnidad" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPELIMINAPERMISOS_POR_ROL">
+          <Parameter Name="IdRol" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPELIMINAR_ELEMENTO_TABLA_DE_TABLA">
+          <Parameter Name="Id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="splista_cuarentena_cualidades_funcionales" ReturnType="Collection(BravumModel.splista_cuarentena_cualidades_funcionales_Result)" />
+          <FunctionImport Name="splista_cuarentena_tipo_categoria" ReturnType="Collection(BravumModel.splista_cuarentena_tipo_categoria_Result)" />
+          <FunctionImport Name="SPLISTA_PERMISOS" ReturnType="Collection(BravumModel.SPLISTA_PERMISOS_Result)" />
+          <FunctionImport Name="SPLISTA_PRODUCTOS" ReturnType="Collection(BravumModel.SPLISTA_PRODUCTOS_Result)" />
+          <FunctionImport Name="SPLISTA_ROLES" ReturnType="Collection(BravumModel.SPLISTA_ROLES_Result)" />
+          <FunctionImport Name="SPLISTA_ROLES_X_USUARIO" ReturnType="Collection(BravumModel.SPLISTA_ROLES_X_USUARIO_Result)" />
+          <FunctionImport Name="SPLISTA_TABLA_TABLA" ReturnType="Collection(BravumModel.SPLISTA_TABLA_TABLA_Result)" />
+          <FunctionImport Name="SPLISTA_TABLA_TABLA_POR_ID" ReturnType="Collection(BravumModel.SPLISTA_TABLA_TABLA_POR_ID_Result)">
+          <Parameter Name="IdTabla" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPLISTA_TIPO_CUALIDADES" ReturnType="Collection(BravumModel.SPLISTA_TIPO_CUALIDADES_Result)" />
+          <FunctionImport Name="SPLISTA_TIPO_OFERTA_COMERCIALES" ReturnType="Collection(BravumModel.SPLISTA_TIPO_OFERTA_COMERCIALES_Result)" />
+          <FunctionImport Name="SPLISTA_UNIDADES_MEDIA" ReturnType="Collection(BravumModel.SPLISTA_UNIDADES_MEDIA_Result)" />
+          <FunctionImport Name="SPLISTA_USUARIOS" ReturnType="Collection(BravumModel.SPLISTA_USUARIOS_Result)" />
+          <EntitySet Name="AtributosComercio" EntityType="BravumModel.AtributosComercio" />
+          <EntitySet Name="Horarios_Sucursal" EntityType="BravumModel.Horarios_Sucursal" />
+          <AssociationSet Name="FK__Horarios___IdSuc__498EEC8D" Association="BravumModel.FK__Horarios___IdSuc__498EEC8D">
+            <End Role="AtributosComercio" EntitySet="AtributosComercio" />
+            <End Role="Horarios_Sucursal" EntitySet="Horarios_Sucursal" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Horarios___IdSuc__7814D14C" Association="BravumModel.FK__Horarios___IdSuc__7814D14C">
+            <End Role="AtributosComercio" EntitySet="AtributosComercio" />
+            <End Role="Horarios_Sucursal" EntitySet="Horarios_Sucursal" />
+          </AssociationSet>
+          <FunctionImport Name="SPELIMINA_HORARIOS">
+          <Parameter Name="IdSucursal" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPELIMINA_SUCURSAL">
+          <Parameter Name="IdSucursal" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="TabladeTablas" EntityType="BravumModel.TabladeTablas" />
+          <FunctionImport Name="SPEDITA_TIPO_CUALIDAD">
+            <Parameter Name="IdTipoFuncionalidad" Mode="In" Type="Int32" />
+            <Parameter Name="IdTipoComercio" Mode="In" Type="Int32" />
+            <Parameter Name="IdIdioma" Mode="In" Type="String" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Buscable" Mode="In" Type="Int32" />
+            <Parameter Name="Alergeno" Mode="In" Type="Int32" />
+            <Parameter Name="Logo" Mode="In" Type="String" />
+            <Parameter Name="IdUnidad" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPCREA_TIPO_CUALIDAD">
+            <Parameter Name="IdTipoComercio" Mode="In" Type="Int32" />
+            <Parameter Name="IdIdioma" Mode="In" Type="String" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Buscable" Mode="In" Type="Int32" />
+            <Parameter Name="Alergeno" Mode="In" Type="Int32" />
+            <Parameter Name="Logo" Mode="In" Type="String" />
+            <Parameter Name="IdUnidad" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPELIMINA_TIPO_CUALIDAD">
+          <Parameter Name="IdTipoCualidad" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPCREA_TIPO_SECCIONES">
+            <Parameter Name="IdIdioma" Mode="In" Type="String" />
+            <Parameter Name="TipoComercion" Mode="In" Type="Int32" />
+            <Parameter Name="Ubicacion" Mode="In" Type="Int32" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Cuarentena" Mode="In" Type="String" />
+            <Parameter Name="IconOn" Mode="In" Type="String" />
+            <Parameter Name="IconOff" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SPEDITA_TIPO_SECCIONES">
+            <Parameter Name="IdSeccion" Mode="In" Type="Int32" />
+            <Parameter Name="IdIdioma" Mode="In" Type="String" />
+            <Parameter Name="TipoComercion" Mode="In" Type="Int32" />
+            <Parameter Name="Ubicacion" Mode="In" Type="Int32" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="Cuarentena" Mode="In" Type="String" />
+            <Parameter Name="IconOn" Mode="In" Type="String" />
+            <Parameter Name="IconOff" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="SPLISTA_TIPO_SECCIONES" ReturnType="Collection(BravumModel.SPLISTA_TIPO_SECCIONES_Result)" />
+          <FunctionImport Name="SPELIMINA_TIPO_SECCIONES">
+          <Parameter Name="IdSeccion" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPCREA_ROL_USUARIO">
+            <Parameter Name="IdUsuario" Mode="In" Type="Int32" />
+            <Parameter Name="IdRol" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="Roles_Permisos" EntityType="BravumModel.Roles_Permisos" />
+          <FunctionImport Name="SP_DELETE_ROL" ReturnType="Collection(BravumModel.SP_DELETE_ROL_Result)">
+          <Parameter Name="Id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <EntitySet Name="Permisos" EntityType="BravumModel.Permisos" />
+          <AssociationSet Name="FK_Roles_Permisos_Permisos" Association="BravumModel.FK_Roles_Permisos_Permisos">
+            <End Role="Permisos" EntitySet="Permisos" />
+            <End Role="Roles_Permisos" EntitySet="Roles_Permisos" />
+          </AssociationSet>
+          <EntitySet Name="Roles" EntityType="BravumModel.Roles" />
+          <AssociationSet Name="FK_Roles_Permisos_Roles" Association="BravumModel.FK_Roles_Permisos_Roles">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Roles_Permisos" EntitySet="Roles_Permisos" />
+          </AssociationSet>
+          <FunctionImport Name="SPLISTA_UNIDADES_MEDIA_TABLA" ReturnType="Collection(BravumModel.SPLISTA_UNIDADES_MEDIA_TABLA_Result)" />
+          <FunctionImport Name="SPAGREGA_UNIDAD_DE_MEDIDA">
+            <Parameter Name="IdTipoUnidad" Mode="In" Type="Int32" />
+            <Parameter Name="UnidaddeMedida" Mode="In" Type="String" />
+            <Parameter Name="Metrico_Anglosajon" Mode="In" Type="Int32" />
+            <Parameter Name="CoeficientedeConversion" Mode="In" Type="String" />
+            <Parameter Name="Descripcion" Mode="In" Type="String" />
+            <Parameter Name="Adicion" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="SPEDITA_UNIDAD_MEDIDA">
+            <Parameter Name="IdUnidad" Mode="In" Type="Int32" />
+            <Parameter Name="UnidaddeMedida" Mode="In" Type="String" />
+            <Parameter Name="Metrico_Anglosajon" Mode="In" Type="Int32" />
+            <Parameter Name="CoeficientedeConversion" Mode="In" Type="String" />
+            <Parameter Name="Descripcion" Mode="In" Type="String" />
+            <Parameter Name="Adicion" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPLISTA_ID_TABLA_DE_TABLA" ReturnType="Collection(Int32)" />
+          <FunctionImport Name="SPACTUALIZA_TABLA_TABLA">
+            <Parameter Name="Id" Mode="In" Type="Int32" />
+            <Parameter Name="IdTabla" Mode="In" Type="Int32" />
+            <Parameter Name="IdIdioma" Mode="In" Type="String" />
+            <Parameter Name="Codigo" Mode="In" Type="String" />
+            <Parameter Name="DescripcionCorta" Mode="In" Type="String" />
+            <Parameter Name="DescripcionLarga" Mode="In" Type="String" />
+            <Parameter Name="Valor1" Mode="In" Type="Int32" />
+            <Parameter Name="Valor2" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPCREA_TABLA_TABLA">
+            <Parameter Name="IdTabla" Mode="In" Type="Int32" />
+            <Parameter Name="IdIdioma" Mode="In" Type="String" />
+            <Parameter Name="Codigo" Mode="In" Type="String" />
+            <Parameter Name="DescripcionCorta" Mode="In" Type="String" />
+            <Parameter Name="DescripcionLarga" Mode="In" Type="String" />
+            <Parameter Name="Valor1" Mode="In" Type="Int32" />
+            <Parameter Name="Valor2" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPLISTA_TIPO_COMERCIO" ReturnType="Collection(BravumModel.SPLISTA_TIPO_COMERCIO_Result)" />
+          <FunctionImport Name="SPEDITA_TOFERTA_COMERCIAL">
+            <Parameter Name="IdOferta" Mode="In" Type="Int32" />
+            <Parameter Name="TipoComercio" Mode="In" Type="Int32" />
+            <Parameter Name="IdIdioma" Mode="In" Type="String" />
+            <Parameter Name="Nombre" Mode="In" Type="String" />
+            <Parameter Name="IdComercio" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="SPLISTA_TIPO_ID_TABLA_DE_TABLA" ReturnType="Collection(BravumModel.SPLISTA_TIPO_ID_TABLA_DE_TABLA_Result)" />
+          <FunctionImport Name="SPLISTA_T_UNIDADES_MEDIA_TABLA" ReturnType="Collection(BravumModel.SPLISTA_T_UNIDADES_MEDIA_TABLA_Result)" />
+          <FunctionImport Name="SPLISTA_TUNIDADES_MEDIA_TABLA" ReturnType="Collection(BravumModel.SPLISTA_TUNIDADES_MEDIA_TABLA_Result)" />
+          <FunctionImport Name="SPEDITA_TUNIDAD_MEDIDA">
+            <Parameter Name="IdUnidad" Mode="In" Type="Int32" />
+            <Parameter Name="UnidaddeMedida" Mode="In" Type="String" />
+            <Parameter Name="Metrico_Anglosajon" Mode="In" Type="Int32" />
+            <Parameter Name="CoeficientedeConversion" Mode="In" Type="String" />
+            <Parameter Name="Descripcion" Mode="In" Type="String" />
+            <Parameter Name="Adicion" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="SPAGREGA_T_UNIDAD_DE_MEDIDA">
+            <Parameter Name="IdTipoUnidad" Mode="In" Type="Int32" />
+            <Parameter Name="UnidaddeMedida" Mode="In" Type="String" />
+            <Parameter Name="Metrico_Anglosajon" Mode="In" Type="Int32" />
+            <Parameter Name="CoeficientedeConversion" Mode="In" Type="Decimal" />
+            <Parameter Name="Descripcion" Mode="In" Type="String" />
+            <Parameter Name="Adicion" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="SPLISTA_UNIDADES_MEDIA_TABLA1" ReturnType="Collection(BravumModel.SPLISTA_UNIDADES_MEDIA_TABLA1_Result)" />
+        </EntityContainer>
+        <ComplexType Name="SPCONSULTA_USUARIO_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="APaterno" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="AMaterno" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Correo" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Contraseña" Nullable="true" MaxLength="100" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="splista_cuarentena_cualidades_funcionales_Result">
+          <Property Type="Int32" Name="IdCualidad" Nullable="false" />
+          <Property Type="Int32" Name="TipodeComercio" Nullable="false" />
+          <Property Type="String" Name="IdIdioma" Nullable="false" MaxLength="4" />
+          <Property Type="String" Name="Nombre" Nullable="false" />
+          <Property Type="Int32" Name="IdTipoUnidaddeMedida" Nullable="false" />
+          <Property Type="Int32" Name="Buscable" Nullable="false" />
+          <Property Type="Int32" Name="Alergeno" Nullable="false" />
+          <Property Type="String" Name="Logo" Nullable="false" />
+          <Property Type="Int32" Name="Cuarentena" Nullable="false" />
+          <Property Type="Int32" Name="Id" Nullable="true" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="splista_cuarentena_tipo_categoria_Result">
+          <Property Type="Int32" Name="IdRegistro" Nullable="false" />
+          <Property Type="String" Name="IdPais" Nullable="false" MaxLength="5" />
+          <Property Type="String" Name="IdIdioma" Nullable="false" MaxLength="4" />
+          <Property Type="Int32" Name="Id" Nullable="true" />
+          <Property Type="Int32" Name="Nivel" Nullable="true" />
+          <Property Type="Int32" Name="IdPadre" Nullable="true" />
+          <Property Type="String" Name="Nombre" Nullable="false" />
+          <Property Type="Int32" Name="IdComercio" Nullable="false" />
+          <Property Type="Int32" Name="Cuarentena" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_PERMISOS_Result">
+          <Property Type="Int32" Name="IdPermiso" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="Descripcion" Nullable="true" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_PRODUCTOS_Result">
+          <Property Type="Int32" Name="IdProducto" Nullable="false" />
+          <Property Type="Int32" Name="IdCategoria" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" />
+          <Property Type="String" Name="Descripcion" Nullable="false" />
+          <Property Type="String" Name="IdIdioma" Nullable="false" MaxLength="4" />
+          <Property Type="String" Name="NombredeFantasiaInterno" Nullable="false" />
+          <Property Type="Int32" Name="ControlaInventario" Nullable="false" />
+          <Property Type="Int32" Name="ProductoFisico" Nullable="false" />
+          <Property Type="Int32" Name="RecintodePreparacion" Nullable="false" />
+          <Property Type="String" Name="FotoPrincipalAlta" Nullable="false" />
+          <Property Type="Int32" Name="EstadoPlataforma" Nullable="false" />
+          <Property Type="Int32" Name="Despacho" Nullable="false" />
+          <Property Type="Int32" Name="TiempoPreparacion" Nullable="false" />
+          <Property Type="Int32" Name="IdComercio" Nullable="true" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_ROLES_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="100" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_ROLES_X_USUARIO_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="Int32" Name="IdUsuario" Nullable="true" />
+          <Property Type="Int32" Name="IdRol" Nullable="true" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_TABLA_TABLA_Result">
+          <Property Type="Int32" Name="IdRegistro" Nullable="false" />
+          <Property Type="Int32" Name="IdTabla" Nullable="false" />
+          <Property Type="String" Name="IdIdioma" Nullable="false" MaxLength="4" />
+          <Property Type="String" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="DescripcionCorta" Nullable="false" />
+          <Property Type="String" Name="DescripcionLarga" Nullable="false" />
+          <Property Type="Int32" Name="Valor1" Nullable="false" />
+          <Property Type="Int32" Name="Valor2" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_TABLA_TABLA_POR_ID_Result">
+          <Property Type="Int32" Name="IdRegistro" Nullable="false" />
+          <Property Type="Int32" Name="IdTabla" Nullable="false" />
+          <Property Type="String" Name="IdIdioma" Nullable="false" MaxLength="4" />
+          <Property Type="String" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="DescripcionCorta" Nullable="false" />
+          <Property Type="String" Name="DescripcionLarga" Nullable="false" />
+          <Property Type="Int32" Name="Valor1" Nullable="false" />
+          <Property Type="Int32" Name="Valor2" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_TIPO_CUALIDADES_Result">
+          <Property Type="Int32" Name="IdCualidad" Nullable="false" />
+          <Property Type="Int32" Name="TipodeComercio" Nullable="false" />
+          <Property Type="String" Name="IdIdioma" Nullable="false" MaxLength="4" />
+          <Property Type="String" Name="Nombre" Nullable="false" />
+          <Property Type="Int32" Name="IdTipoUnidaddeMedida" Nullable="false" />
+          <Property Type="Int32" Name="Buscable" Nullable="false" />
+          <Property Type="Int32" Name="Alergeno" Nullable="false" />
+          <Property Type="String" Name="Logo" Nullable="false" />
+          <Property Type="Int32" Name="Cuarentena" Nullable="false" />
+          <Property Type="Int32" Name="Id" Nullable="true" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_TIPO_OFERTA_COMERCIALES_Result">
+          <Property Type="Int32" Name="IdOferta" Nullable="false" />
+          <Property Type="Int32" Name="TipoDeComercio" Nullable="false" />
+          <Property Type="Decimal" Name="IdPais" Nullable="false" Precision="5" Scale="2" />
+          <Property Type="String" Name="IdIdioma" Nullable="false" MaxLength="3" />
+          <Property Type="String" Name="Nombre" Nullable="false" />
+          <Property Type="Int32" Name="IdComercio" Nullable="false" />
+          <Property Type="Int32" Name="Cuarentena" Nullable="false" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_UNIDADES_MEDIA_Result">
+          <Property Type="Int32" Name="IdUnidad" Nullable="false" />
+          <Property Type="Int32" Name="IdTipoUnidadMedia" Nullable="false" />
+          <Property Type="String" Name="Sigla" Nullable="false" MaxLength="10" />
+          <Property Type="Int32" Name="MetricoAnglosajón" Nullable="false" />
+          <Property Type="Single" Name="CoeficienteConversion" Nullable="false" />
+          <Property Type="String" Name="Descripcion" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_USUARIOS_Result">
+          <Property Type="Int32" Name="Id" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="APaterno" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="AMaterno" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Correo" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="Contraseña" Nullable="true" MaxLength="100" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="AtributosComercio">
+          <Key>
+            <PropertyRef Name="IdRegistro" />
+          </Key>
+          <Property Name="IdRegistro" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdComercio" Type="Int32" Nullable="false" />
+          <Property Name="NombreSucursal" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Aforo" Type="Int32" Nullable="false" />
+          <Property Name="NumerodeMesas" Type="Int32" Nullable="false" />
+          <Property Name="ReparticionPropina" Type="Int32" Nullable="false" />
+          <Property Name="EstadoenlaPlataforma" Type="Int32" Nullable="false" />
+          <Property Name="Delivery" Type="Int32" Nullable="false" />
+          <Property Name="TakeAway" Type="Int32" Nullable="false" />
+          <Property Name="EstacionamientoPropio" Type="Int32" Nullable="false" />
+          <Property Name="Terraza" Type="Int32" Nullable="false" />
+          <Property Name="PetFriendly" Type="Int32" Nullable="false" />
+          <Property Name="DietasEspeciales" Type="Int32" Nullable="false" />
+          <Property Name="MediosdePago" Type="Int32" Nullable="false" />
+          <Property Name="Imagen" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ImagenxSucursal" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Estatus" Type="Boolean" />
+          <NavigationProperty Name="Horarios_Sucursal" Relationship="BravumModel.FK__Horarios___IdSuc__498EEC8D" FromRole="AtributosComercio" ToRole="Horarios_Sucursal" />
+          <NavigationProperty Name="Horarios_Sucursal1" Relationship="BravumModel.FK__Horarios___IdSuc__7814D14C" FromRole="AtributosComercio" ToRole="Horarios_Sucursal" />
+          <Property Name="Direccion" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="DepartamentoOficina" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="Horarios_Sucursal">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdSucursal" Type="Int32" />
+          <Property Name="HoraInicio" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="HoraFin" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Lunes" Type="Boolean" />
+          <Property Name="Martes" Type="Boolean" />
+          <Property Name="Miercoles" Type="Boolean" />
+          <Property Name="Jueves" Type="Boolean" />
+          <Property Name="Viernes" Type="Boolean" />
+          <Property Name="Sabado" Type="Boolean" />
+          <Property Name="Domingo" Type="Boolean" />
+          <Property Name="Estatus" Type="Boolean" />
+          <NavigationProperty Name="AtributosComercio" Relationship="BravumModel.FK__Horarios___IdSuc__498EEC8D" FromRole="Horarios_Sucursal" ToRole="AtributosComercio" />
+          <NavigationProperty Name="AtributosComercio1" Relationship="BravumModel.FK__Horarios___IdSuc__7814D14C" FromRole="Horarios_Sucursal" ToRole="AtributosComercio" />
+        </EntityType>
+        <Association Name="FK__Horarios___IdSuc__498EEC8D">
+          <End Type="BravumModel.AtributosComercio" Role="AtributosComercio" Multiplicity="0..1" />
+          <End Type="BravumModel.Horarios_Sucursal" Role="Horarios_Sucursal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AtributosComercio">
+              <PropertyRef Name="IdRegistro" />
+            </Principal>
+            <Dependent Role="Horarios_Sucursal">
+              <PropertyRef Name="IdSucursal" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Horarios___IdSuc__7814D14C">
+          <End Type="BravumModel.AtributosComercio" Role="AtributosComercio" Multiplicity="0..1" />
+          <End Type="BravumModel.Horarios_Sucursal" Role="Horarios_Sucursal" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AtributosComercio">
+              <PropertyRef Name="IdRegistro" />
+            </Principal>
+            <Dependent Role="Horarios_Sucursal">
+              <PropertyRef Name="IdSucursal" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="TabladeTablas">
+          <Key>
+            <PropertyRef Name="IdRegistro" />
+          </Key>
+          <Property Name="IdRegistro" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdTabla" Type="Int32" Nullable="false" />
+          <Property Name="IdIdioma" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Codigo" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DescripcionCorta" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DescripcionLarga" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Valor1" Type="Int32" Nullable="false" />
+          <Property Name="Valor2" Type="Int32" Nullable="false" />
+          <Property Name="Estatus" Type="Boolean" />
+        </EntityType>
+        <ComplexType Name="SPLISTA_TIPO_SECCIONES_Result">
+          <Property Type="Int32" Name="IdSeccion" Nullable="false" />
+          <Property Type="Int32" Name="IdIdioma" Nullable="false" />
+          <Property Type="Int32" Name="TipoComercio" Nullable="false" />
+          <Property Type="Int32" Name="Ubicacion" Nullable="false" />
+          <Property Type="String" Name="Nombre" Nullable="false" />
+          <Property Type="Int32" Name="Cuarentena" Nullable="false" />
+          <Property Type="String" Name="IconoOn" Nullable="false" />
+          <Property Type="String" Name="IconoOff" Nullable="false" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="Roles_Permisos">
+          <Key>
+            <PropertyRef Name="IdRolPermiso" />
+          </Key>
+          <Property Name="IdRolPermiso" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="IdRol" Type="Int32" />
+          <Property Name="IdPermiso" Type="Int32" />
+          <Property Name="Create" Type="Boolean" />
+          <Property Name="Read" Type="Boolean" />
+          <Property Name="Update" Type="Boolean" />
+          <Property Name="Delete" Type="Boolean" />
+          <Property Name="Estatus" Type="Boolean" />
+          <NavigationProperty Name="Permisos" Relationship="BravumModel.FK_Roles_Permisos_Permisos" FromRole="Roles_Permisos" ToRole="Permisos" />
+          <NavigationProperty Name="Roles" Relationship="BravumModel.FK_Roles_Permisos_Roles" FromRole="Roles_Permisos" ToRole="Roles" />
+        </EntityType>
+        <ComplexType Name="SP_DELETE_ROL_Result">
+          <Property Type="Int32" Name="IdRolPermiso" Nullable="false" />
+          <Property Type="Int32" Name="IdRol" Nullable="true" />
+          <Property Type="Int32" Name="IdPermiso" Nullable="true" />
+          <Property Type="Boolean" Name="Create" Nullable="true" />
+          <Property Type="Boolean" Name="Read" Nullable="true" />
+          <Property Type="Boolean" Name="Update" Nullable="true" />
+          <Property Type="Boolean" Name="Delete" Nullable="true" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="Permisos">
+          <Key>
+            <PropertyRef Name="IdPermiso" />
+          </Key>
+          <Property Name="IdPermiso" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="200" FixedLength="false" Unicode="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Estatus" Type="Boolean" />
+          <NavigationProperty Name="Roles_Permisos" Relationship="BravumModel.FK_Roles_Permisos_Permisos" FromRole="Permisos" ToRole="Roles_Permisos" />
+        </EntityType>
+        <Association Name="FK_Roles_Permisos_Permisos">
+          <End Type="BravumModel.Permisos" Role="Permisos" Multiplicity="0..1" />
+          <End Type="BravumModel.Roles_Permisos" Role="Roles_Permisos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Permisos">
+              <PropertyRef Name="IdPermiso" />
+            </Principal>
+            <Dependent Role="Roles_Permisos">
+              <PropertyRef Name="IdPermiso" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="Estatus" Type="Boolean" />
+          <NavigationProperty Name="Roles_Permisos" Relationship="BravumModel.FK_Roles_Permisos_Roles" FromRole="Roles" ToRole="Roles_Permisos" />
+        </EntityType>
+        <Association Name="FK_Roles_Permisos_Roles">
+          <End Type="BravumModel.Roles" Role="Roles" Multiplicity="0..1" />
+          <End Type="BravumModel.Roles_Permisos" Role="Roles_Permisos" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Roles_Permisos">
+              <PropertyRef Name="IdRol" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <ComplexType Name="SPLISTA_UNIDADES_MEDIA_TABLA_Result">
+          <Property Type="String" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="DescripcionCorta" Nullable="false" />
+          <Property Type="Int32" Name="IdUnidad" Nullable="false" />
+          <Property Type="Int32" Name="IdTipoUnidadMedia" Nullable="false" />
+          <Property Type="String" Name="Sigla" Nullable="false" MaxLength="10" />
+          <Property Type="Int32" Name="MetricoAnglosajón" Nullable="false" />
+          <Property Type="Single" Name="CoeficienteConversion" Nullable="false" />
+          <Property Type="String" Name="Descripcion" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_TIPO_COMERCIO_Result">
+          <Property Type="Int32" Name="IdComercio" Nullable="false" />
+          <Property Type="String" Name="NombreComercio" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_TIPO_ID_TABLA_DE_TABLA_Result">
+          <Property Type="Int32" Name="IdRegistro" Nullable="false" />
+          <Property Type="Int32" Name="IdTabla" Nullable="false" />
+          <Property Type="String" Name="IdIdioma" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="DescripcionCorta" Nullable="false" />
+          <Property Type="String" Name="DescripcionLarga" Nullable="false" />
+          <Property Type="Int32" Name="Valor1" Nullable="false" />
+          <Property Type="Int32" Name="Valor2" Nullable="false" />
+          <Property Type="Boolean" Name="Estatus" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_T_UNIDADES_MEDIA_TABLA_Result">
+          <Property Type="String" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="DescripcionCorta" Nullable="false" />
+          <Property Type="Int32" Name="IdUnidad" Nullable="false" />
+          <Property Type="Int32" Name="IdTipoUnidadMedia" Nullable="false" />
+          <Property Type="String" Name="Sigla" Nullable="false" MaxLength="10" />
+          <Property Type="Int32" Name="MetricoAnglosajón" Nullable="false" />
+          <Property Type="Single" Name="CoeficienteConversion" Nullable="false" />
+          <Property Type="String" Name="Descripcion" Nullable="false" />
+          <Property Type="Int32" Name="Adicion" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_TUNIDADES_MEDIA_TABLA_Result">
+          <Property Type="String" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="DescripcionCorta" Nullable="false" />
+          <Property Type="Int32" Name="IdUnidad" Nullable="false" />
+          <Property Type="Int32" Name="IdTipoUnidadMedia" Nullable="false" />
+          <Property Type="String" Name="Sigla" Nullable="false" MaxLength="10" />
+          <Property Type="Int32" Name="MetricoAnglosajón" Nullable="false" />
+          <Property Type="Single" Name="CoeficienteConversion" Nullable="false" />
+          <Property Type="String" Name="Descripcion" Nullable="false" />
+          <Property Type="Decimal" Name="Adicion" Nullable="true" Precision="6" Scale="5" />
+        </ComplexType>
+        <ComplexType Name="SPLISTA_UNIDADES_MEDIA_TABLA1_Result">
+          <Property Type="String" Name="Codigo" Nullable="false" />
+          <Property Type="String" Name="DescripcionCorta" Nullable="false" />
+          <Property Type="Int32" Name="IdUnidad" Nullable="false" />
+          <Property Type="Int32" Name="IdTipoUnidadMedia" Nullable="false" />
+          <Property Type="String" Name="Sigla" Nullable="false" MaxLength="10" />
+          <Property Type="Int32" Name="MetricoAnglosajón" Nullable="false" />
+          <Property Type="Decimal" Name="CoeficienteConversion" Nullable="true" Precision="6" Scale="5" />
+          <Property Type="String" Name="Descripcion" Nullable="false" />
+          <Property Type="Decimal" Name="Adicion" Nullable="true" Precision="6" Scale="5" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BravumModelStoreContainer" CdmEntityContainer="BravumEntities" >
+          <FunctionImportMapping FunctionImportName="SPCONSULTA_USUARIO" FunctionName="BravumModel.Store.SPCONSULTA_USUARIO">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPCONSULTA_USUARIO_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="APaterno" ColumnName="APaterno" />
+                <ScalarProperty Name="AMaterno" ColumnName="AMaterno" />
+                <ScalarProperty Name="Correo" ColumnName="Correo" />
+                <ScalarProperty Name="Contraseña" ColumnName="Contraseña" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPCREA_PERMISO" FunctionName="BravumModel.Store.SPCREA_PERMISO" />
+          <FunctionImportMapping FunctionImportName="SPCREA_ROL_PERMISO" FunctionName="BravumModel.Store.SPCREA_ROL_PERMISO" />
+          <FunctionImportMapping FunctionImportName="SPCREA_ROLPERMISO" FunctionName="BravumModel.Store.SPCREA_ROLPERMISO" />
+          <FunctionImportMapping FunctionImportName="SPCREA_TIPO_OFERTA_COMERCIAL" FunctionName="BravumModel.Store.SPCREA_TIPO_OFERTA_COMERCIAL" />
+          <FunctionImportMapping FunctionImportName="SPCREA_USUARIO" FunctionName="BravumModel.Store.SPCREA_USUARIO" />
+          <FunctionImportMapping FunctionImportName="spedita_cuarentena" FunctionName="BravumModel.Store.spedita_cuarentena" />
+          <FunctionImportMapping FunctionImportName="spedita_cuarentena_categoria" FunctionName="BravumModel.Store.spedita_cuarentena_categoria" />
+          <FunctionImportMapping FunctionImportName="SPEDITA_PRODUCTOS" FunctionName="BravumModel.Store.SPEDITA_PRODUCTOS" />
+          <FunctionImportMapping FunctionImportName="SPEDITA_ROL" FunctionName="BravumModel.Store.SPEDITA_ROL" />
+          <FunctionImportMapping FunctionImportName="SPELIMINA_ROL_PERMISO" FunctionName="BravumModel.Store.SPELIMINA_ROL_PERMISO" />
+          <FunctionImportMapping FunctionImportName="SPELIMINA_TIPO_DE_OFERTA_COMERCIAL" FunctionName="BravumModel.Store.SPELIMINA_TIPO_DE_OFERTA_COMERCIAL" />
+          <FunctionImportMapping FunctionImportName="SPELIMINA_UNIDAD_DE_MEDIDA" FunctionName="BravumModel.Store.SPELIMINA_UNIDAD_DE_MEDIDA" />
+          <FunctionImportMapping FunctionImportName="SPELIMINAPERMISOS_POR_ROL" FunctionName="BravumModel.Store.SPELIMINAPERMISOS_POR_ROL" />
+          <FunctionImportMapping FunctionImportName="SPELIMINAR_ELEMENTO_TABLA_DE_TABLA" FunctionName="BravumModel.Store.SPELIMINAR_ELEMENTO_TABLA_DE_TABLA" />
+          <FunctionImportMapping FunctionImportName="splista_cuarentena_cualidades_funcionales" FunctionName="BravumModel.Store.splista_cuarentena_cualidades_funcionales">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.splista_cuarentena_cualidades_funcionales_Result">
+                <ScalarProperty Name="IdCualidad" ColumnName="IdCualidad" />
+                <ScalarProperty Name="TipodeComercio" ColumnName="TipodeComercio" />
+                <ScalarProperty Name="IdIdioma" ColumnName="IdIdioma" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="IdTipoUnidaddeMedida" ColumnName="IdTipoUnidaddeMedida" />
+                <ScalarProperty Name="Buscable" ColumnName="Buscable" />
+                <ScalarProperty Name="Alergeno" ColumnName="Alergeno" />
+                <ScalarProperty Name="Logo" ColumnName="Logo" />
+                <ScalarProperty Name="Cuarentena" ColumnName="Cuarentena" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="splista_cuarentena_tipo_categoria" FunctionName="BravumModel.Store.splista_cuarentena_tipo_categoria">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.splista_cuarentena_tipo_categoria_Result">
+                <ScalarProperty Name="IdRegistro" ColumnName="IdRegistro" />
+                <ScalarProperty Name="IdPais" ColumnName="IdPais" />
+                <ScalarProperty Name="IdIdioma" ColumnName="IdIdioma" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nivel" ColumnName="Nivel" />
+                <ScalarProperty Name="IdPadre" ColumnName="IdPadre" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="IdComercio" ColumnName="IdComercio" />
+                <ScalarProperty Name="Cuarentena" ColumnName="Cuarentena" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPLISTA_PERMISOS" FunctionName="BravumModel.Store.SPLISTA_PERMISOS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_PERMISOS_Result">
+                <ScalarProperty Name="IdPermiso" ColumnName="IdPermiso" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPLISTA_PRODUCTOS" FunctionName="BravumModel.Store.SPLISTA_PRODUCTOS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_PRODUCTOS_Result">
+                <ScalarProperty Name="IdProducto" ColumnName="IdProducto" />
+                <ScalarProperty Name="IdCategoria" ColumnName="IdCategoria" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="IdIdioma" ColumnName="IdIdioma" />
+                <ScalarProperty Name="NombredeFantasiaInterno" ColumnName="NombredeFantasiaInterno" />
+                <ScalarProperty Name="ControlaInventario" ColumnName="ControlaInventario" />
+                <ScalarProperty Name="ProductoFisico" ColumnName="ProductoFisico" />
+                <ScalarProperty Name="RecintodePreparacion" ColumnName="RecintodePreparacion" />
+                <ScalarProperty Name="FotoPrincipalAlta" ColumnName="FotoPrincipalAlta" />
+                <ScalarProperty Name="EstadoPlataforma" ColumnName="EstadoPlataforma" />
+                <ScalarProperty Name="Despacho" ColumnName="Despacho" />
+                <ScalarProperty Name="TiempoPreparacion" ColumnName="TiempoPreparacion" />
+                <ScalarProperty Name="IdComercio" ColumnName="IdComercio" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPLISTA_ROLES" FunctionName="BravumModel.Store.SPLISTA_ROLES">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_ROLES_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPLISTA_ROLES_X_USUARIO" FunctionName="BravumModel.Store.SPLISTA_ROLES_X_USUARIO">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_ROLES_X_USUARIO_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="IdUsuario" ColumnName="IdUsuario" />
+                <ScalarProperty Name="IdRol" ColumnName="IdRol" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPLISTA_TABLA_TABLA" FunctionName="BravumModel.Store.SPLISTA_TABLA_TABLA">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_TABLA_TABLA_Result">
+                <ScalarProperty Name="IdRegistro" ColumnName="IdRegistro" />
+                <ScalarProperty Name="IdTabla" ColumnName="IdTabla" />
+                <ScalarProperty Name="IdIdioma" ColumnName="IdIdioma" />
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="DescripcionCorta" ColumnName="DescripcionCorta" />
+                <ScalarProperty Name="DescripcionLarga" ColumnName="DescripcionLarga" />
+                <ScalarProperty Name="Valor1" ColumnName="Valor1" />
+                <ScalarProperty Name="Valor2" ColumnName="Valor2" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPLISTA_TABLA_TABLA_POR_ID" FunctionName="BravumModel.Store.SPLISTA_TABLA_TABLA_POR_ID">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_TABLA_TABLA_POR_ID_Result">
+                <ScalarProperty Name="IdRegistro" ColumnName="IdRegistro" />
+                <ScalarProperty Name="IdTabla" ColumnName="IdTabla" />
+                <ScalarProperty Name="IdIdioma" ColumnName="IdIdioma" />
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="DescripcionCorta" ColumnName="DescripcionCorta" />
+                <ScalarProperty Name="DescripcionLarga" ColumnName="DescripcionLarga" />
+                <ScalarProperty Name="Valor1" ColumnName="Valor1" />
+                <ScalarProperty Name="Valor2" ColumnName="Valor2" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPLISTA_TIPO_CUALIDADES" FunctionName="BravumModel.Store.SPLISTA_TIPO_CUALIDADES">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_TIPO_CUALIDADES_Result">
+                <ScalarProperty Name="IdCualidad" ColumnName="IdCualidad" />
+                <ScalarProperty Name="TipodeComercio" ColumnName="TipodeComercio" />
+                <ScalarProperty Name="IdIdioma" ColumnName="IdIdioma" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="IdTipoUnidaddeMedida" ColumnName="IdTipoUnidaddeMedida" />
+                <ScalarProperty Name="Buscable" ColumnName="Buscable" />
+                <ScalarProperty Name="Alergeno" ColumnName="Alergeno" />
+                <ScalarProperty Name="Logo" ColumnName="Logo" />
+                <ScalarProperty Name="Cuarentena" ColumnName="Cuarentena" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPLISTA_TIPO_OFERTA_COMERCIALES" FunctionName="BravumModel.Store.SPLISTA_TIPO_OFERTA_COMERCIALES">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_TIPO_OFERTA_COMERCIALES_Result">
+                <ScalarProperty Name="IdOferta" ColumnName="IdOferta" />
+                <ScalarProperty Name="TipoDeComercio" ColumnName="TipoDeComercio" />
+                <ScalarProperty Name="IdPais" ColumnName="IdPais" />
+                <ScalarProperty Name="IdIdioma" ColumnName="IdIdioma" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="IdComercio" ColumnName="IdComercio" />
+                <ScalarProperty Name="Cuarentena" ColumnName="Cuarentena" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPLISTA_USUARIOS" FunctionName="BravumModel.Store.SPLISTA_USUARIOS">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_USUARIOS_Result">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="APaterno" ColumnName="APaterno" />
+                <ScalarProperty Name="AMaterno" ColumnName="AMaterno" />
+                <ScalarProperty Name="Correo" ColumnName="Correo" />
+                <ScalarProperty Name="Contraseña" ColumnName="Contraseña" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="AtributosComercio">
+            <EntityTypeMapping TypeName="BravumModel.AtributosComercio">
+              <MappingFragment StoreEntitySet="AtributosComercio">
+                <ScalarProperty Name="DepartamentoOficina" ColumnName="DepartamentoOficina" />
+                <ScalarProperty Name="Direccion" ColumnName="Direccion" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+                <ScalarProperty Name="ImagenxSucursal" ColumnName="ImagenxSucursal" />
+                <ScalarProperty Name="Imagen" ColumnName="Imagen" />
+                <ScalarProperty Name="MediosdePago" ColumnName="MediosdePago" />
+                <ScalarProperty Name="DietasEspeciales" ColumnName="DietasEspeciales" />
+                <ScalarProperty Name="PetFriendly" ColumnName="PetFriendly" />
+                <ScalarProperty Name="Terraza" ColumnName="Terraza" />
+                <ScalarProperty Name="EstacionamientoPropio" ColumnName="EstacionamientoPropio" />
+                <ScalarProperty Name="TakeAway" ColumnName="TakeAway" />
+                <ScalarProperty Name="Delivery" ColumnName="Delivery" />
+                <ScalarProperty Name="EstadoenlaPlataforma" ColumnName="EstadoenlaPlataforma" />
+                <ScalarProperty Name="ReparticionPropina" ColumnName="ReparticionPropina" />
+                <ScalarProperty Name="NumerodeMesas" ColumnName="NumerodeMesas" />
+                <ScalarProperty Name="Aforo" ColumnName="Aforo" />
+                <ScalarProperty Name="NombreSucursal" ColumnName="NombreSucursal" />
+                <ScalarProperty Name="IdComercio" ColumnName="IdComercio" />
+                <ScalarProperty Name="IdRegistro" ColumnName="IdRegistro" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Horarios_Sucursal">
+            <EntityTypeMapping TypeName="BravumModel.Horarios_Sucursal">
+              <MappingFragment StoreEntitySet="Horarios_Sucursal">
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+                <ScalarProperty Name="Domingo" ColumnName="Domingo" />
+                <ScalarProperty Name="Sabado" ColumnName="Sabado" />
+                <ScalarProperty Name="Viernes" ColumnName="Viernes" />
+                <ScalarProperty Name="Jueves" ColumnName="Jueves" />
+                <ScalarProperty Name="Miercoles" ColumnName="Miercoles" />
+                <ScalarProperty Name="Martes" ColumnName="Martes" />
+                <ScalarProperty Name="Lunes" ColumnName="Lunes" />
+                <ScalarProperty Name="HoraFin" ColumnName="HoraFin" />
+                <ScalarProperty Name="HoraInicio" ColumnName="HoraInicio" />
+                <ScalarProperty Name="IdSucursal" ColumnName="IdSucursal" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="SPELIMINA_HORARIOS" FunctionName="BravumModel.Store.SPELIMINA_HORARIOS" />
+          <FunctionImportMapping FunctionImportName="SPELIMINA_SUCURSAL" FunctionName="BravumModel.Store.SPELIMINA_SUCURSAL" />
+          <EntitySetMapping Name="TabladeTablas">
+            <EntityTypeMapping TypeName="BravumModel.TabladeTablas">
+              <MappingFragment StoreEntitySet="TabladeTablas">
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+                <ScalarProperty Name="Valor2" ColumnName="Valor2" />
+                <ScalarProperty Name="Valor1" ColumnName="Valor1" />
+                <ScalarProperty Name="DescripcionLarga" ColumnName="DescripcionLarga" />
+                <ScalarProperty Name="DescripcionCorta" ColumnName="DescripcionCorta" />
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="IdIdioma" ColumnName="IdIdioma" />
+                <ScalarProperty Name="IdTabla" ColumnName="IdTabla" />
+                <ScalarProperty Name="IdRegistro" ColumnName="IdRegistro" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="SPEDITA_TIPO_CUALIDAD" FunctionName="BravumModel.Store.SPEDITA_TIPO_CUALIDAD" />
+          <FunctionImportMapping FunctionImportName="SPCREA_TIPO_CUALIDAD" FunctionName="BravumModel.Store.SPCREA_TIPO_CUALIDAD" />
+          <FunctionImportMapping FunctionImportName="SPELIMINA_TIPO_CUALIDAD" FunctionName="BravumModel.Store.SPELIMINA_TIPO_CUALIDAD" />
+          <FunctionImportMapping FunctionImportName="SPCREA_TIPO_SECCIONES" FunctionName="BravumModel.Store.SPCREA_TIPO_SECCIONES" />
+          <FunctionImportMapping FunctionImportName="SPEDITA_TIPO_SECCIONES" FunctionName="BravumModel.Store.SPEDITA_TIPO_SECCIONES" />
+          <FunctionImportMapping FunctionImportName="SPLISTA_TIPO_SECCIONES" FunctionName="BravumModel.Store.SPLISTA_TIPO_SECCIONES">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_TIPO_SECCIONES_Result">
+                <ScalarProperty Name="IdSeccion" ColumnName="IdSeccion" />
+                <ScalarProperty Name="IdIdioma" ColumnName="IdIdioma" />
+                <ScalarProperty Name="TipoComercio" ColumnName="TipoComercio" />
+                <ScalarProperty Name="Ubicacion" ColumnName="Ubicacion" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Cuarentena" ColumnName="Cuarentena" />
+                <ScalarProperty Name="IconoOn" ColumnName="IconoOn" />
+                <ScalarProperty Name="IconoOff" ColumnName="IconoOff" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPELIMINA_TIPO_SECCIONES" FunctionName="BravumModel.Store.SPELIMINA_TIPO_SECCIONES" />
+          <FunctionImportMapping FunctionImportName="SPCREA_ROL_USUARIO" FunctionName="BravumModel.Store.SPCREA_ROL_USUARIO" />
+          <EntitySetMapping Name="Roles_Permisos">
+            <EntityTypeMapping TypeName="BravumModel.Roles_Permisos">
+              <MappingFragment StoreEntitySet="Roles_Permisos">
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+                <ScalarProperty Name="Delete" ColumnName="Delete" />
+                <ScalarProperty Name="Update" ColumnName="Update" />
+                <ScalarProperty Name="Read" ColumnName="Read" />
+                <ScalarProperty Name="Create" ColumnName="Create" />
+                <ScalarProperty Name="IdPermiso" ColumnName="IdPermiso" />
+                <ScalarProperty Name="IdRol" ColumnName="IdRol" />
+                <ScalarProperty Name="IdRolPermiso" ColumnName="IdRolPermiso" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="SP_DELETE_ROL" FunctionName="BravumModel.Store.SP_DELETE_ROL">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SP_DELETE_ROL_Result">
+                <ScalarProperty Name="IdRolPermiso" ColumnName="IdRolPermiso" />
+                <ScalarProperty Name="IdRol" ColumnName="IdRol" />
+                <ScalarProperty Name="IdPermiso" ColumnName="IdPermiso" />
+                <ScalarProperty Name="Create" ColumnName="Create" />
+                <ScalarProperty Name="Read" ColumnName="Read" />
+                <ScalarProperty Name="Update" ColumnName="Update" />
+                <ScalarProperty Name="Delete" ColumnName="Delete" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="Permisos">
+            <EntityTypeMapping TypeName="BravumModel.Permisos">
+              <MappingFragment StoreEntitySet="Permisos">
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="IdPermiso" ColumnName="IdPermiso" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="BravumModel.Roles">
+              <MappingFragment StoreEntitySet="Roles">
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="SPAGREGA_UNIDAD_DE_MEDIDA" FunctionName="BravumModel.Store.SPAGREGA_UNIDAD_DE_MEDIDA" />
+          <FunctionImportMapping FunctionImportName="SPLISTA_ID_TABLA_DE_TABLA" FunctionName="BravumModel.Store.SPLISTA_ID_TABLA_DE_TABLA" />
+          <FunctionImportMapping FunctionImportName="SPACTUALIZA_TABLA_TABLA" FunctionName="BravumModel.Store.SPACTUALIZA_TABLA_TABLA" />
+          <FunctionImportMapping FunctionImportName="SPCREA_TABLA_TABLA" FunctionName="BravumModel.Store.SPCREA_TABLA_TABLA" />
+          <FunctionImportMapping FunctionImportName="SPLISTA_TIPO_COMERCIO" FunctionName="BravumModel.Store.SPLISTA_TIPO_COMERCIO">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_TIPO_COMERCIO_Result">
+                <ScalarProperty Name="IdComercio" ColumnName="IdComercio" />
+                <ScalarProperty Name="NombreComercio" ColumnName="NombreComercio" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPEDITA_TOFERTA_COMERCIAL" FunctionName="BravumModel.Store.SPEDITA_TOFERTA_COMERCIAL" />
+          <FunctionImportMapping FunctionImportName="SPLISTA_TIPO_ID_TABLA_DE_TABLA" FunctionName="BravumModel.Store.SPLISTA_TIPO_ID_TABLA_DE_TABLA">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_TIPO_ID_TABLA_DE_TABLA_Result">
+                <ScalarProperty Name="IdRegistro" ColumnName="IdRegistro" />
+                <ScalarProperty Name="IdTabla" ColumnName="IdTabla" />
+                <ScalarProperty Name="IdIdioma" ColumnName="IdIdioma" />
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="DescripcionCorta" ColumnName="DescripcionCorta" />
+                <ScalarProperty Name="DescripcionLarga" ColumnName="DescripcionLarga" />
+                <ScalarProperty Name="Valor1" ColumnName="Valor1" />
+                <ScalarProperty Name="Valor2" ColumnName="Valor2" />
+                <ScalarProperty Name="Estatus" ColumnName="Estatus" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="SPEDITA_TUNIDAD_MEDIDA" FunctionName="BravumModel.Store.SPEDITA_TUNIDAD_MEDIDA" />
+          <FunctionImportMapping FunctionImportName="SPAGREGA_T_UNIDAD_DE_MEDIDA" FunctionName="BravumModel.Store.SPAGREGA_T_UNIDAD_DE_MEDIDA" />
+          <FunctionImportMapping FunctionImportName="SPLISTA_UNIDADES_MEDIA_TABLA1" FunctionName="BravumModel.Store.SPLISTA_UNIDADES_MEDIA_TABLA">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BravumModel.SPLISTA_UNIDADES_MEDIA_TABLA1_Result">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="DescripcionCorta" ColumnName="DescripcionCorta" />
+                <ScalarProperty Name="IdUnidad" ColumnName="IdUnidad" />
+                <ScalarProperty Name="IdTipoUnidadMedia" ColumnName="IdTipoUnidadMedia" />
+                <ScalarProperty Name="Sigla" ColumnName="Sigla" />
+                <ScalarProperty Name="MetricoAnglosajón" ColumnName="MetricoAnglosajón" />
+                <ScalarProperty Name="CoeficienteConversion" ColumnName="CoeficienteConversion" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Adicion" ColumnName="Adicion" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
